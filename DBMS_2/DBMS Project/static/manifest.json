@@ -1,0 +1,9 @@
+{
+  "name": "Bharat Alert – Disaster Relief",
+  "short_name": "BharatAlert",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#d9534f",
+  "icons": []
+}

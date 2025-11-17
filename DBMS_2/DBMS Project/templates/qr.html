@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>QR Generated</title>
+  <style>
+    body { font-family: Arial; text-align: center; background: #f4f4f4; margin-top: 50px; }
+    .box { background: white; padding: 30px; border-radius: 12px; display: inline-block; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    img { width: 250px; margin-top: 20px; border: 2px solid #ddd; border-radius: 8px; }
+    a { display: block; margin-top: 15px; color: #007bff; text-decoration: none; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>✅ Master QR Generated!</h2>
+    <img src="{{ qr_url }}" alt="QR Code">
+    <br><br>
+    <a href="{{ link }}" target="_blank">{{ link }}</a>
+  </div>
+</body>
+</html>

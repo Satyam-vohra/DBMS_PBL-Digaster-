@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>📦 Inventory</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+            background: #fafafa; 
+        }
+        h2 { margin-bottom: 20px; }
+        table { 
+            border-collapse: collapse; 
+            width: 90%; 
+            background: white; 
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1); 
+        }
+        th, td { 
+            border: 1px solid #333; 
+            padding: 10px; 
+            text-align: center; 
+        }
+        th { background-color: #f2f2f2; }
+        form { margin: 0; }
+        button { 
+            padding: 5px 12px; 
+            border: none; 
+            background: #007bff; 
+            color: white; 
+            cursor: pointer; 
+            border-radius: 4px; 
+        }
+        button:hover { background: #0056b3; }
+        a.qr-link { 
+            display: inline-block; 
+            margin-top: 5px; 
+            font-size: 13px; 
+            text-decoration: none; 
+            color: #28a745; 
+        }
+        a.qr-link:hover { text-decoration: underline; }
+        .btn-add { 
+            background: #28a745; 
+            padding: 8px 15px; 
+            border-radius: 5px; 
+            text-decoration: none; 
+            color: white; 
+            margin-bottom: 15px; 
+            display: inline-block; 
+        }
+        .btn-add:hover { background: #1e7e34; }
+        .btn-back { 
+            background: #6c757d; 
+            padding: 8px 15px; 
+            border-radius: 5px; 
+            text-decoration: none; 
+            color: white; 
+            margin-top: 15px; 
+            display: inline-block; 
+        }
+        .btn-back:hover { background: #5a6268; }
+        .low-stock { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>📦 Inventory</h2>
+
+    <!-- Add Product button -->
+    <a href="/add_product" class="btn-add">➕ Add New Product</a>
+
+    {% if products %}
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Take (Manual)</th>
+                <th>QR Code</th>
+            </tr>
+            {% for p in products %}
+            <tr>
+                <td>{{ p[0] }}</td>
+                <td>{{ p[1] }}</td>
+                <!-- Low stock warning -->
+                <td class="{{ 'low-stock' if p[2] < 5 else '' }}">{{ p[2] }}</td>
+                <td>
+                    <form method="POST" action="/update_product">
+                        <input type="hidden" name="product_id" value="{{ p[0] }}">
+                        <input type="number" name="quantity" min="1" max="{{ p[2] }}" required>
+                        <button type="submit">Take</button>
+                    </form>
+                </td>
+                <td>
+                    <!-- Link to generate product-specific QR -->
+                    <a class="qr-link" href="/generate_product_qr/{{ p[0] }}?qty=1" target="_blank">
+                        Generate QR (1 unit)
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No products found in inventory.</p>
+    {% endif %}
+
+    <!-- Back to home -->
+    <a href="/" class="btn-back">🔙 Back to Home</a>
+</body>
+</html>
